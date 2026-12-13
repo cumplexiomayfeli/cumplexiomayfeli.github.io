@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe & Xiomara · 30 · Villanos Fest</title>
+<meta name="description" content="Sábado 10 de abril de 2027. Confirmá tu asistencia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #120d1d;
+    --panel: #1d1630;
+    --line: #2f2548;
+    --text: #f3eefc;
+    --muted: #a99cc6;
+    --gangrena: #3ddc63;
+    --pinky: #ff5fa2;
+    --plankton: #3b8cff;
+    --rocket: #f4f4f4;
+    --rocket-r: #e5243b;
+    --accent: #ffd23f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); font-family: 'Space Grotesk', system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #3a1f5d 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, #1b3a6b 0%, transparent 55%),
+      var(--bg);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  .display { font-family: 'Bungee', 'Space Grotesk', sans-serif; letter-spacing: .02em; }
+
+  header { text-align: center; padding: 24px 0 8px; }
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .25em; font-size: 13px; text-transform: uppercase; }
+  h1 { margin: 12px 0 4px; font-size: clamp(40px, 9vw, 84px); line-height: .95; }
+  h1 .amp { color: var(--accent); }
+  .thirty {
+    font-size: clamp(90px, 22vw, 190px); line-height: .9; margin: 6px 0;
+    background: linear-gradient(90deg, var(--gangrena), var(--pinky), var(--plankton), var(--rocket-r));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .fest { font-size: clamp(18px, 4vw, 28px); color: var(--muted); }
+
+  .teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 28px 0; }
+  .team {
+    border: 2px solid var(--c); border-radius: 14px; padding: 14px 10px; text-align: center;
+    background: color-mix(in srgb, var(--c) 10%, transparent);
+  }
+  .team b { display: block; font-family: 'Bungee', sans-serif; font-size: 15px; color: var(--c); }
+  .team span { font-size: 12px; color: var(--muted); }
+  .team.rocket b { color: var(--rocket); }
+  .team.rocket b::first-letter { color: var(--rocket-r); }
+
+  .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 36px; }
+  .info div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .info small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .info strong { font-size: 17px; }
+
+  section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin-bottom: 28px; }
+  h2 { margin: 0 0 6px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+
+  input[type=text], textarea {
+    width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line);
+    background: #140f22; color: var(--text); font: inherit; font-size: 16px;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .results { list-style: none; margin: 8px 0 0; padding: 0; }
+  .results li button {
+    width: 100%; text-align: left; padding: 12px 14px; margin-top: 6px; border-radius: 10px;
+    border: 1px solid var(--line); background: #191329; color: var(--text); font: inherit; cursor: pointer;
+  }
+  .results li button:hover { border-color: var(--accent); }
+  .results li button[disabled] { opacity: .5; cursor: default; }
+  .results .tag { float: right; font-size: 12px; color: var(--muted); }
+
+  .chosen { font-size: 20px; font-weight: 700; margin: 4px 0 16px; }
+  .chosen a { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .choice { display: flex; gap: 10px; margin-bottom: 16px; }
+  .choice button {
+    flex: 1; padding: 16px; border-radius: 12px; border: 2px solid var(--line); background: transparent;
+    color: var(--text); font: 700 17px 'Space Grotesk', sans-serif; cursor: pointer;
+  }
+  .choice button.on.si { border-color: var(--gangrena); background: color-mix(in srgb, var(--gangrena) 15%, transparent); }
+  .choice button.on.no { border-color: var(--pinky); background: color-mix(in srgb, var(--pinky) 15%, transparent); }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 6px; }
+  .submit {
+    margin-top: 18px; width: 100%; padding: 16px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--accent); color: #1a1300; font: 400 18px 'Bungee', sans-serif;
+  }
+  .submit[disabled] { opacity: .6; cursor: wait; }
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; }
+  .msg.ok { background: color-mix(in srgb, var(--gangrena) 18%, transparent); }
+  .msg.err { background: color-mix(in srgb, var(--rocket-r) 22%, transparent); }
+  .hidden { display: none !important; }
+
+  .lineup { text-align: center; }
+  .lineup h2 { font-size: 34px; }
+  .host { margin-top: 26px; }
+  .host h3 { font-family: 'Bungee', sans-serif; font-size: clamp(30px, 7vw, 54px); margin: 0; color: var(--accent); }
+  .host .count { color: var(--muted); font-size: 13px; letter-spacing: .15em; text-transform: uppercase; }
+  .acts { margin-top: 12px; font-family: 'Bungee', sans-serif; font-size: clamp(16px, 3.2vw, 22px); line-height: 1.7; }
+  .acts > span { white-space: nowrap; display: inline-block; }
+  .acts .sep { color: var(--muted); margin: 0 10px; font-size: .7em; }
+  .acts .empty { font-family: 'Space Grotesk', sans-serif; color: var(--muted); font-size: 15px; }
+
+  .demo { background: var(--accent); color: #1a1300; text-align: center; padding: 8px; font-size: 14px; font-weight: 700; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+
+  @media (max-width: 640px) {
+    .teams { grid-template-columns: repeat(2, 1fr); }
+    .info { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="demoBanner" class="demo hidden">Modo demo: datos de ejemplo. Pegá la URL del Apps Script en API_URL para usar la Sheet real.</div>
+<div class="wrap">
+  <header>
+    <div class="kicker">Sábado 10 de abril de 2027</div>
+    <h1 class="display">FELIPE <span class="amp">&</span> XIOMARA</h1>
+    <div class="thirty display">30</div>
+    <div class="fest display">VILLANOS FEST · DIBUJITOS DE LOS 90</div>
+  </header>
+
+  <div class="teams" aria-label="Equipos">
+    <div class="team" style="--c: var(--gangrena)"><b>Banda Gangrena</b><span>verde</span></div>
+    <div class="team" style="--c: var(--pinky)"><b>Pinky y Cerebro</b><span>rosa</span></div>
+    <div class="team" style="--c: var(--plankton)"><b>Plankton y Karen</b><span>azul</span></div>
+    <div class="team rocket" style="--c: var(--rocket-r)"><b>Equipo Rocket</b><span>blanco con R roja</span></div>
+  </div>
+
+  <div class="info">
+    <div><small>Lugar</small><strong id="cfgLugar">…</strong></div>
+    <div><small>Horario</small><strong id="cfgHorario">…</strong></div>
+    <div><small>Confirmá antes del</small><strong id="cfgFecha">…</strong></div>
+  </div>
+
+  <section class="card" id="rsvp">
+    <h2 class="display">¿Te sumás a la banda?</h2>
+    <p class="sub">Buscá tu nombre y confirmá. Los equipos los armamos nosotros 😈</p>
+
+    <div id="stepSearch">
+      <input id="q" type="text" placeholder="Escribí tu nombre o apodo…" autocomplete="off">
+      <ul id="results" class="results"></ul>
+    </div>
+
+    <div id="stepForm" class="hidden">
+      <div class="chosen"><span id="chosenName"></span><a href="#" id="change">no soy yo</a></div>
+      <div class="choice">
+        <button type="button" class="si" data-v="SI">¡Voy! 🎉</button>
+        <button type="button" class="no" data-v="NO">No puedo 😢</button>
+      </div>
+      <div id="extra" class="hidden">
+        <label for="restr">¿Alguna restricción alimentaria? (opcional)</label>
+        <input id="restr" type="text" maxlength="200" placeholder="Vegetariano, celíaco, alergia…">
+        <label for="song">Una canción que no puede faltar (opcional)</label>
+        <input id="song" type="text" maxlength="200" placeholder="Tema y artista">
+      </div>
+      <button id="send" class="submit" disabled>CONFIRMAR</button>
+    </div>
+    <div id="msg" class="msg hidden"></div>
+  </section>
+
+  <section class="card lineup">
+    <h2 class="display">LINEUP</h2>
+    <p class="sub">Los que ya confirmaron, en orden de llegada</p>
+    <div class="host"><h3>FELIPE</h3><div class="count" id="countF"></div><div class="acts" id="actsF"></div></div>
+    <div class="host"><h3>XIOMARA</h3><div class="count" id="countX"></div><div class="acts" id="actsX"></div></div>
+  </section>
+
+  <footer>Hecho con cariño (y un poco de maldad) en Entre Ríos</footer>
+</div>
+
+<script>
+  // Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
+  // Si queda vacía, la página muestra datos de ejemplo.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzzDZe_ay1dCWOO2i3_EVf7OzLYbjlH1xnAPa0sTA-HxFRWCCkY5PsBMzhhQn9Q5uQYcA/exec';
+
+  const TEAM_COLORS = {
+    'Banda Gangrena': 'var(--gangrena)', 'Pinky y Cerebro': 'var(--pinky)',
+    'Plankton y Karen': 'var(--plankton)', 'Equipo Rocket': 'var(--rocket)'
+  };
+
+  const DEMO = {
+    config: { lugar: 'A confirmar', horario: 'A confirmar', fechaLimite: 'A confirmar' },
+    invitados: [
+      { id: '12', label: 'Leonel "Lonchi" Daglio', respondio: true },
+      { id: '1', label: 'Abril Schafer', respondio: false },
+      { id: '30', label: 'Fausto "Fosta" Simiand', respondio: true },
+      { id: '70', label: 'Wanda Ferrer', respondio: true },
+      { id: '71', label: 'Delfina Sanchez', respondio: false },
+    ],
+    lineup: {
+      Felipe: [{ nombre: 'LONCHI DAGLIO', equipo: '' }, { nombre: 'FOSTA SIMIAND', equipo: '' }, { nombre: 'ABRIL SCHAFER', equipo: '' }],
+      Xiomara: [{ nombre: 'WANDA FERRER', equipo: '' }, { nombre: 'MALENA CHAREUN', equipo: '' }],
+    },
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  let data = null, chosen = null, answer = null;
+
+  async function load() {
+    if (!API_URL) { $('demoBanner').classList.remove('hidden'); data = DEMO; return render(); }
+    try {
+      const r = await fetch(API_URL + '?t=' + Date.now());
+      data = await r.json();
+      render();
+    } catch (e) {
+      showMsg('No pudimos cargar la lista. Probá recargar la página en un ratito.', false);
+    }
+  }
+
+  function render() {
+    $('cfgLugar').textContent = data.config.lugar;
+    $('cfgHorario').textContent = data.config.horario;
+    $('cfgFecha').textContent = data.config.fechaLimite;
+    renderActs('F', data.lineup.Felipe || []);
+    renderActs('X', data.lineup.Xiomara || []);
+    search();
+  }
+
+  function renderActs(k, list) {
+    $('count' + k).textContent = list.length ? list.length + (list.length === 1 ? ' confirmado' : ' confirmados') : '';
+    $('acts' + k).innerHTML = list.length
+      ? list.map(p => `<span${TEAM_COLORS[p.equipo] ? ` style="color:${TEAM_COLORS[p.equipo]}"` : ''}>${esc(p.nombre)}</span>`)
+          .join('<span class="sep">★</span>')
+      : '<span class="empty">Todavía nadie… ¡sé el primero!</span>';
+  }
+
+  function search() {
+    const q = norm($('q').value.trim());
+    const ul = $('results');
+    if (!data || q.length < 2) { ul.innerHTML = ''; return; }
+    const hits = data.invitados.filter(g => norm(g.label).includes(q)).slice(0, 8);
+    ul.innerHTML = hits.length
+      ? hits.map(g => `<li><button data-id="${esc(g.id)}" ${g.respondio ? 'disabled' : ''}>${esc(g.label)}${g.respondio ? '<span class="tag">ya respondió</span>' : ''}</button></li>`).join('')
+      : '<li class="sub" style="margin-top:10px">No te encontramos. ¿Probás con otro nombre o apellido? Si no aparecés, avisale a Felipe o a Xiomara.</li>';
+  }
+
+  $('q').addEventListener('input', search);
+  $('results').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b || b.disabled) return;
+    chosen = data.invitados.find(g => g.id === b.dataset.id);
+    $('chosenName').textContent = chosen.label;
+    $('stepSearch').classList.add('hidden');
+    $('stepForm').classList.remove('hidden');
+    hideMsg();
+  });
+  $('change').addEventListener('click', e => { e.preventDefault(); reset(); });
+
+  document.querySelectorAll('.choice button').forEach(b => b.addEventListener('click', () => {
+    answer = b.dataset.v;
+    document.querySelectorAll('.choice button').forEach(x => x.classList.toggle('on', x === b));
+    $('extra').classList.toggle('hidden', answer !== 'SI');
+    $('send').disabled = false;
+  }));
+
+  $('send').addEventListener('click', async () => {
+    if (!chosen || !answer) return;
+    $('send').disabled = true; $('send').textContent = 'ENVIANDO…';
+    const payload = {
+      id: chosen.id, asiste: answer,
+      restricciones: answer === 'SI' ? $('restr').value.trim() : '',
+      cancion: answer === 'SI' ? $('song').value.trim() : '',
+    };
+    try {
+      let res;
+      if (!API_URL) {
+        res = { ok: true };
+        chosen.respondio = true;
+        if (answer === 'SI') data.lineup.Felipe.push({ nombre: chosen.label.toUpperCase(), equipo: '' });
+      } else {
+        const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+        res = await r.json();
+      }
+      if (!res.ok) throw new Error(res.error || 'Error');
+      const ok = answer === 'SI'
+        ? `¡Listo, ${chosen.label.split(' ')[0]}! Ya estás en el lineup. Nos vemos el 10 de abril 😈`
+        : 'Gracias por avisar. ¡Te vamos a extrañar!';
+      reset();
+      showMsg(ok, true);
+      if (API_URL) await load(); else render();
+    } catch (e) {
+      showMsg(e.message, false);
+      $('send').disabled = false; $('send').textContent = 'CONFIRMAR';
+    }
+  });
+
+  function reset() {
+    chosen = null; answer = null;
+    $('q').value = ''; $('restr').value = ''; $('song').value = '';
+    $('results').innerHTML = '';
+    document.querySelectorAll('.choice button').forEach(x => x.classList.remove('on'));
+    $('extra').classList.add('hidden');
+    $('send').disabled = true; $('send').textContent = 'CONFIRMAR';
+    $('stepForm').classList.add('hidden');
+    $('stepSearch').classList.remove('hidden');
+  }
+  function showMsg(t, ok) { const m = $('msg'); m.textContent = t; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+  function hideMsg() { $('msg').className = 'msg hidden'; }
+
+  load();
+</script>
+</body>
+</html>
